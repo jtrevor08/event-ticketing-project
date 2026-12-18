@@ -22,6 +22,20 @@ CREATE TABLE users(
 	password VARCHAR(20)
 );
 
+ALTER TABLE users 
+	ADD CONSTRAINT uq_users_email UNIQUE (email),
+	ADD CONSTRAINT uq_users_username UNIQUE (username);
+
+
 SELECT * FROM users;
 SELECT * FROM tickets;
 SELECT * FROM events;
+
+SELECT column_name, data_type FROM information_schema.columns WHERE table_name ='tickets';
+
+ALTER TABLE tickets
+ADD COLUMN userid uuid NOT NULL,
+ADD COLUMN eventsid uuid NOT NULL;
+
+ALTER TABLE tickets ADD CONSTRAINT fk_tickets_user FOREIGN KEY (userid) REFERENCES users(userid),
+ADD CONSTRAINT fk_tickets_event FOREIGN KEY (eventsid) REFERENCES events(eventsid);
