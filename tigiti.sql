@@ -15,7 +15,7 @@ CREATE TABLE tickets(
 );
 
 CREATE TABLE users(
-	userid uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+	userid uuid PRIMARY KEY DEFAULT gen_random_uuid(), 
 	email VARCHAR(20),
 	username VARCHAR(20),
 	fullname VARCHAR(50),
