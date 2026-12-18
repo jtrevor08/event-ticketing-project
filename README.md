@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # TIXY TICKETS
 
 ## Project Overview
