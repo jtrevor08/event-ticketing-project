@@ -39,3 +39,51 @@ ADD COLUMN eventsid uuid NOT NULL;
 
 ALTER TABLE tickets ADD CONSTRAINT fk_tickets_user FOREIGN KEY (userid) REFERENCES users(userid),
 ADD CONSTRAINT fk_tickets_event FOREIGN KEY (eventsid) REFERENCES events(eventsid);
+
+/*test data*/
+INSERT INTO users (email, username, fullname, password) 
+VALUES 
+	('amina@mail.com', 'amina01', 'Amina Hassan', 'pass1234'),
+	('brian@mail.com', 'brian02', 'Brian Hennesy', 'pass5678');
+
+INSERT INTO events (event_name, event_date, event_time, venue)
+VALUES 
+	('Nairobi Music Fest', '2027-01-15', '18:00', 'Uhuru Gardens'),
+	('AI-Summit 2027', '2027-02-20', '09:00', 'future-labs');
+
+INSERT INTO tickets (type, cost, userid, eventsid)
+VALUES
+	('VIP', 5000, 
+		(SELECT userid FROM users WHERE username = 'amina01'),
+		(SELECT eventsid FROM events WHERE event_name = 'Nairobi Music Fest')),
+	('Economy', 1500,
+		(SELECT userid FROM users WHERE username = 'brian02'),
+		(SELECT eventsid FROM events WHERE event_name = 'AI-Summit 2027'));
+
+SELECT column_name
+FROM information_schema.columns
+WHERE table_name = 'events';
+
+/*renaming the columns in events table coz of conflict*/
+ALTER TABLE events RENAME COLUMN "date" TO event_date;
+ALTER TABLE events RENAME COLUMN "time" TO event_time;
+
+SELECT * FROM users;
+SELECT * FROM events;
+SELECT * FROM tickets;
+
+/*joinig table to see all tables with relating data,
+shows the users, the tickets they have and the event details*/
+SELECT
+	u.fullname,
+	u.username,
+	e.event_name,
+	e.event_date,
+	e.event_time,
+	e.venue,
+	t.type,
+	t.cost
+FROM tickets t 
+JOIN users u ON t.userid = u.userid
+JOIN events e ON t.eventsid = e.eventsid;
+
