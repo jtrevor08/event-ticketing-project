@@ -1,0 +1,15 @@
+# Use this workspace to collaborate
+workspace:
+  id: 06ccbe60-37dd-49ba-8f2c-dfb34517eed1
+
+dependencies:
+  mocks:
+    342c32b0-2132-485f-a3a4-81c1ccec722d:
+      name: HTTP
+      path: ../postman/.dependencies/mocks/HTTP
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/
