@@ -72,7 +72,7 @@ SELECT * FROM users;
 SELECT * FROM events;
 SELECT * FROM tickets;
 
-/*joinig table to see all tables with relating data,
+/*joining table to see all tables with relating data,
 shows the users, the tickets they have and the event details*/
 SELECT
 	u.fullname,
