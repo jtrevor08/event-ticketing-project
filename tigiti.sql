@@ -87,3 +87,11 @@ FROM tickets t
 JOIN users u ON t.userid = u.userid
 JOIN events e ON t.eventsid = e.eventsid;
 
+/*changing the tables details to accomodate the new additions*/
+ALTER TABLE events ADD COLUMN description TEXT;
+
+ALTER TABLE users ALTER COLUMN password TYPE VARCHAR(100);
+ALTER TABLE users ALTER COLUMN email TYPE VARCHAR(100);
+
+UPDATE events SET description = 'A live music night with your favorite local artist'
+WHERE description IS NULL;
