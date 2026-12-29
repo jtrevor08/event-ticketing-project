@@ -3,3 +3,6 @@ node_modules
 tigiti.sql
 postman/.dependencies/
 .postman
+login.json
+event.json
+update.json
