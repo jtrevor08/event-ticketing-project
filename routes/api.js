@@ -102,7 +102,7 @@ router.put('/tickets/:id', async (req, res) => {
 router.delete('/tickets/:id', async (req, res) => {
     try{
         const result = await pool.query(
-            `DELETE FROM tickets WHERE ticketsid = $1 RETURNING ticketid`,
+            `DELETE FROM tickets WHERE ticketid = $1 RETURNING ticketid`,
             [req.params.id]
         );
         if (result.rowCount === 0) {
@@ -114,4 +114,68 @@ router.delete('/tickets/:id', async (req, res) => {
     }
 });
 
+//login route
+router.post('/login', async (req, res) => {
+    const {username, password } = req.body;
+    if (!username || !password) {
+        return res.status(400).json({ error: 'Username and password are required'});
+    }
+    try {
+        const result = await pool.query(
+            `SELECT userid, email, username, fullname, password
+            FROM users WHERE username = $1`,
+            [username]
+        );
+        const user = result.rows[0];
+        const ok = user && await bcrypt.compare(password, user.password);
+        if (!ok) {
+            return res. status(401).json({ error: 'Invalid username or password'});
+        }
+        delete user.password;
+        res.json(user);
+    }   catch(err){
+        res.status(500).json({ error: err.message});
+    }
+});
+
+//create an event
+router.post('/events', async (req, res) => {
+    const { event_name, event_date, event_time, venue, description } = req.body;
+    if (!event_name || !event_date || !event_time || !venue) {
+        return res.status(400).json({
+            error: 'event_name, event_date, event_time and venue are required'
+        });
+    }  
+    try {
+        const result = await pool.query(
+            `INSERT INTO events (event_name, event_date, event_time, venue, description)
+            VALUES ($1, $2, $3, $4, $5) RETURNING *`,
+            [event_name, event_date, event_time, venue, description || null]
+        );
+        res.status(201).json(result.rows[0]);
+    }   catch (err) {
+        res.status(400).json({ error: err.message });
+    }
+});
+
+//delete an event or inaccessible if tickets exist the date format is yyyy-mm-dd and time is hh:mm
+router.delete('/events/:id', async (req, res) => {
+    try{
+        const result = await pool.query(
+            `DELETE FROM events WHERE eventsid = $1 RETURNING eventsid`,
+            [req.params.id]
+        );
+        if (result.rowCount === 0) {
+            return res.status(404).json({ error: 'Event not found' });
+        }
+        res.json({ message: 'Event deleted', eventsid: result.rows[0].eventsid });
+    }   catch (err) {
+        if (err.code === '23503') {
+            return res.status(409).json({
+                error: 'Cannot delete an event that already has tickets'
+            });
+        }
+        res.status(400).json({ error: err.message });
+    }
+});
 module.exports = router;

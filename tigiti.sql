@@ -95,3 +95,16 @@ ALTER TABLE users ALTER COLUMN email TYPE VARCHAR(100);
 
 UPDATE events SET description = 'A live music night with your favorite local artist'
 WHERE description IS NULL;
+
+/*this converts the password to hash else login for amina01 and brian02 fails*/
+UPDATE users
+SET password = crypt('pass1234', gen_salt('bf', 10))
+WHERE username = 'anima01';
+
+UPDATE users
+SET password = crypt('pass5678', gen_salt('bf', 10))
+WHERE username = 'brian02';
+
+/*this is adding characters in events and venues*/
+ALTER TABLE events ALTER COLUMN event_name TYPE VARCHAR(100);
+ALTER TABLE events ALTER COLUMN venue TYPE VARCHAR(100);
