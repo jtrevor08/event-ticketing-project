@@ -49,5 +49,7 @@ Ticket type must be one of: `VIP`, `Economy`, `Third_class`.
 6. in the new terminal run 'npm run dev'
 7. open browser in 'localhost:3000' for backend or '":5173' for frontend
 
+the payments methods are in services folder
+
 
 you can use postman to send requests or curl with the methods stated and/or inquire if any descrepancy is encountered, this sentence is not AI generated

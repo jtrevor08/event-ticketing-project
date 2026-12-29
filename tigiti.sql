@@ -108,3 +108,17 @@ WHERE username = 'brian02';
 /*this is adding characters in events and venues*/
 ALTER TABLE events ALTER COLUMN event_name TYPE VARCHAR(100);
 ALTER TABLE events ALTER COLUMN venue TYPE VARCHAR(100);
+
+
+/*this is the payments table for the program*/
+CREATE TABLE payments(
+	paymentid UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+	ticketid UUID NOT NULL REFERENCES tickets(ticketid) ON DELETE CASCADE,
+	method VARCHAR(20) NOT NULL CHECK (method IN ('MPESA', 'CARD', 'PAYPAL')),
+	amount INTEGER NOT NULL CHECK (amount >=0),
+	status VARCHAR(20) NOT NULL DEFAULT 'PENDING'
+			CHECK (status IN ('PENDING', 'PAID', 'FAILED')),
+	reference VARCHAR(50),
+	payer 	VARCHAR(100),
+	created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);

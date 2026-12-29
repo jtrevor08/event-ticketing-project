@@ -44,6 +44,7 @@ router.get('/tickets', async (req, res)=> {
     try{
         const result = await pool.query(`
             SELECT t.ticketid, t.type, t.cost,
+            EXISTS (SELECT 1 FROM payments p WHERE p.ticketid = t.ticketid AND p.status = 'PAID') AS paid,
                     u.fullname, u.username,
                     e.event_name, e.event_date, e.event_time, e.venue
             FROM tickets t
