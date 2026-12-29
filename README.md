@@ -39,4 +39,15 @@ Ticket type must be one of: `VIP`, `Economy`, `Third_class`.
 - GET /health returns `{"status":"ok"}` when the server and database are up.
 - Errors come back as `{"error": "message"}`.
 - A signup response contains the new user's `userid`. Keep it, because buying a ticket needs it.
+
+### running the backend locally
+1. ask Havoc Harnessy what happened coz I forgot
+2. I remember run 'npm install' while in branch main
+3. run 'npm install cors'
+4. run the server with 'node server.js'
+5. open another terminal then 'cd frontend'
+6. in the new terminal run 'npm run dev'
+7. open browser in 'localhost:3000' for backend or '":5173' for frontend
+
+
 you can use postman to send requests or curl with the methods stated and/or inquire if any descrepancy is encountered, this sentence is not AI generated
