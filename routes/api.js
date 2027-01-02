@@ -1,7 +1,10 @@
 const express = require('express');
 const pool = require('../db');
-const bcrypt = require('bcryptjs')
+const bcrypt = require('bcryptjs');
+const jwt = require('jsonwebtoken');
+const requireAuth = require('../middleware/auth');
 const router = express.Router();
+
 
 //GET request to all events
 router.get('/events', async (req, res) => {
@@ -133,7 +136,12 @@ router.post('/login', async (req, res) => {
             return res. status(401).json({ error: 'Invalid username or password'});
         }
         delete user.password;
-        res.json(user);
+        const token = jwt.sign(
+            { userid: user.userid },
+            process.env.JWT_SECRET,
+            { expiresIn: process.env.JWT_EXPIRES_IN }
+        );
+        res.json({...user, token});
     }   catch(err){
         res.status(500).json({ error: err.message});
     }
@@ -177,6 +185,22 @@ router.delete('/events/:id', async (req, res) => {
             });
         }
         res.status(400).json({ error: err.message });
+    }
+});
+
+//GET logged-in users details
+router.get('/me', requireAuth, async (req, res) => {
+    try {
+        const result = await pool.query(
+            `SELECT userid, email, username, fullname FROM users WHERE userid = $1`,
+            [req.user.userid]
+        );
+        if (result.rowCount === 0) {
+            return res.status(404).json({ error: 'User not found'});
+        }
+        res.json(result.rows[0]);
+    }   catch (err){
+        res.status(500).json({ error: err.message });
     }
 });
 module.exports = router;
